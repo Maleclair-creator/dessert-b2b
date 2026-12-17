@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Десерты оптом для бизнеса — кондитерский цех</title>
+<meta name="description" content="Десерты оптом от производителя для HoReCa, ритейла и кофеен. Прайс, образцы, отсрочка платежа.">
+<style>
+  :root{
+    --bg:#1a1412; --card:#241c19; --accent:#e8b04b; --accent2:#c98a2e;
+    --text:#f5efe8; --muted:#b8a99a; --line:#3a2e28;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(26,20,18,.95);backdrop-filter:blur(8px);z-index:50}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .logo{font-weight:700;font-size:20px;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+  .nav a:hover{color:var(--text)}
+  .btn{display:inline-block;background:var(--accent);color:#1a1412;font-weight:700;padding:14px 26px;border-radius:8px;text-decoration:none;border:none;cursor:pointer;font-size:15px;transition:.2s}
+  .btn:hover{background:var(--accent2)}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+
+  .hero{padding:70px 0 60px}
+  .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.1;max-width:820px;margin-bottom:18px}
+  .hero h1 em{color:var(--accent);font-style:normal}
+  .hero p{color:var(--muted);font-size:18px;max-width:600px;margin-bottom:30px}
+  .hero-form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .hero-form input{flex:1;min-width:180px;padding:14px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px}
+  .hero-form input:focus{outline:2px solid var(--accent);border-color:transparent}
+  .hero-note{color:var(--muted);font-size:13px}
+  .stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+  .stat b{display:block;font-size:28px;color:var(--accent)}
+  .stat span{color:var(--muted);font-size:14px}
+
+  section{padding:70px 0;border-top:1px solid var(--line)}
+  .eyebrow{color:var(--accent);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:clamp(24px,3.5vw,36px);margin-bottom:34px;max-width:700px}
+
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px}
+  .card h3{font-size:18px;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:14px}
+  .icon{width:44px;height:44px;border-radius:10px;background:rgba(232,176,75,.15);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+
+  .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .cat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;border-left:4px solid var(--accent)}
+  .cat h3{margin-bottom:8px;font-size:17px}
+  .cat p{color:var(--muted);font-size:14px}
+  .cat ul{list-style:none;margin-top:14px;font-size:13px;color:var(--muted)}
+  .cat li{padding:4px 0;border-bottom:1px dashed var(--line)}
+  .cat li:last-child{border:none}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;counter-reset:s}
+  .step{position:relative;padding-top:50px}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#1a1412;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .step h3{font-size:16px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:14px}
+
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:600;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:'+';float:right;color:var(--accent);font-size:20px;line-height:1}
+  .faq details[open] summary::after{content:'−'}
+  .faq p{color:var(--muted);font-size:14px;margin-top:12px}
+
+  .cta{background:linear-gradient(135deg,#2a201b,#1a1412);border:1px solid var(--line);border-radius:16px;padding:48px;text-align:center}
+  .cta h2{margin:0 auto 14px}
+  .cta p{color:var(--muted);margin-bottom:26px}
+  .form-full{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:720px;margin:0 auto 12px}
+  .form-full input,.form-full select{padding:14px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px}
+  .form-full input:focus,.form-full select:focus{outline:2px solid var(--accent);border-color:transparent}
+  .form-full .btn{grid-column:1/-1}
+  .consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);text-align:left}
+  .consent input{width:18px;height:18px;flex-shrink:0;margin-top:2px}
+  .consent a{color:var(--accent)}
+
+  footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:var(--muted)}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--accent);color:#1a1412;padding:14px 28px;border-radius:10px;font-weight:600;transition:.3s;z-index:100;max-width:90%;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast.error{background:#e85b4b;color:#fff}
+
+  @media(max-width:640px){
+    .nav a{display:none}
+    .hero{padding:48px 0 40px}
+    .cta{padding:32px 20px}
+    .stats{gap:24px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">СЛАДКИЙ <span>ЦЕХ</span></div>
+    <nav>
+      <a href="#assortment">Ассортимент</a>
+      <a href="#terms">Условия</a>
+      <a href="#how">Как начать</a>
+      <a href="#faq">FAQ</a>
+      <a href="#cta" class="btn" style="padding:10px 18px;font-size:14px">Получить прайс</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Десерты оптом <em>от производителя</em>. Наш цех — ваш цех.</h1>
+    <p>Поставляем кондитерские изделия в кофейни, рестораны, ритейл и на маркетплейсы. Без посредников, с документами и отсрочкой платежа.</p>
+
+    <form class="hero-form" data-form>
+      <input type="text" name="name" placeholder="Имя" required>
+      <input type="tel" name="phone" placeholder="Телефон или email" required>
+      <button type="submit" class="btn">Запросить прайс</button>
+      <label class="consent" style="grid-column:1/-1">
+        <input type="checkbox" name="consent" required>
+        <span>Согласен с <a href="privacy.html" target="_blank">политикой обработки персональных данных</a></span>
+      </label>
+    </form>
+    <div class="hero-note">Ответим в течение рабочего дня. Пришлём прайс с оптовыми ценами и образцы.</div>
+
+    <div class="stats">
+      <div class="stat"><b>от 500 шт</b><span>минимальная партия</span></div>
+      <div class="stat"><b>24–48 ч</b><span>срок отгрузки со склада</span></div>
+      <div class="stat"><b>от 30 дней</b><span>отсрочка платежа</span></div>
+      <div class="stat"><b>120+</b><span>позиций в ассортименте</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="assortment">
+  <div class="wrap">
+    <div class="eyebrow">Ассортимент</div>
+    <h2>Десерты под сценарий использования, а не просто список</h2>
+    <div class="cats">
+      <div class="cat">
+        <h3>К кофе и чаю</h3>
+        <p>Импульсные позиции к кассовой зоне кофейни.</p>
+        <ul><li>Макарон — 12 г</li><li>Пирожные — 80 г</li><li>Кексы — 65 г</li></ul>
+      </div>
+      <div class="cat">
+        <h3>Для HoReCa</h3>
+        <p>Десерты для меню ресторанов и банкетов.</p>
+        <ul><li>Чизкейк порционный</li><li>Тирамису — 90 г</li><li>Тарталетки — 40 г</li></ul>
+      </div>
+      <div class="cat">
+        <h3>Для ритейла</h3>
+        <p>Фасованные сладости для полки и мини-бара.</p>
+        <ul><li>Печенье — 150 г</li><li>Конфеты — 200 г</li><li>Пряники — 140 г</li></ul>
+      </div>
+      <div class="cat">
+        <h3>Подарочные наборы</h3>
+        <p>Коробки и сборные сеты под сезон.</p>
+        <ul><li>Сет 6 шт</li><li>Сет 12 шт</li><li>Корпоративные наборы</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="wrap">
+    <div class="eyebrow">Условия работы</div>
+    <h2>Что важно знать закупщику до звонка</h2>
+    <div class="grid3">
+      <div class="card"><div class="icon">📦</div><h3>Порог входа</h3><p>Минимальная партия — от 500 шт или от 100 кг. Кратность — короб.</p></div>
+      <div class="card"><div class="icon">💳</div><h3>Оплата</h3><p>Отсрочка до 30 дней после первой поставки. Цены с НДС и без НДС.</p></div>
+      <div class="card"><div class="icon">📄</div><h3>Документы</h3><p>Сертификаты, декларации соответствия, образец договора, УПД.</p></div>
+      <div class="card"><div class="icon">🚚</div><h3>Логистика</h3><p>Отгрузка со склада 24–48 ч. Доставка по РФ, самовывоз.</p></div>
+      <div class="card"><div class="icon">🧪</div><h3>Образцы</h3><p>Дегустационный сет для одной точки перед пилотной закупкой.</p></div>
+      <div class="card"><div class="icon">📈</div><h3>Маржа</h3><p>Рекомендованная наценка и скрипты продаж для персонала.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">Как начать</div>
+    <h2>Четыре шага до первой поставки</h2>
+    <div class="steps">
+      <div class="step"><h3>Заявка</h3><p>Оставляете контакт — присылаем прайс и ассортимент.</p></div>
+      <div class="step"><h3>Дегустация</h3><p>Отправляем образцы для оценки вкуса и упаковки.</p></div>
+      <div class="step"><h3>Пилот</h3><p>Тестовая партия на одну точку или магазин.</p></div>
+      <div class="step"><h3>Контракт</h3><p>Согласуем объёмы, отсрочку и график поставок.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2>Частые вопросы закупщиков</h2>
+    <div class="faq">
+      <details><summary>Вы производитель или перекупщик?</summary><p>Собственный кондитерский цех. Можем показать производство и документы.</p></details>
+      <details><summary>Цены указаны с НДС?</summary><p>Да, в прайсе два столбца — с НДС и без. Работаем с НДС и по УСН.</p></details>
+      <details><summary>Какая минимальная партия?</summary><p>От 500 шт или от 100 кг в зависимости от позиции. Кратность — короб.</p></details>
+      <details><summary>Есть ли отсрочка платежа?</summary><p>Да, до 30 дней после первой успешной поставки.</p></details>
+      <details><summary>Как получить образцы?</summary><p>Оставьте заявку — отправим дегустационный сет для одной точки.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Получите прайс с оптовыми ценами</h2>
+      <p>Пришлём ассортимент, условия и образцы в течение рабочего дня.</p>
+      <form class="form-full" data-form>
+        <input type="text" name="name" placeholder="Имя" required>
+        <input type="text" name="company" placeholder="Компания" required>
+        <input type="tel" name="phone" placeholder="Телефон" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <select name="role" required>
+          <option value="">Ваша роль</option>
+          <option>Снабженец</option>
+          <option>Финансист</option>
+          <option>Директор</option>
+          <option>Владелец</option>
+        </select>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>Согласен с <a href="privacy.html" target="_blank">политикой обработки персональных данных</a></span>
+        </label>
+        <button type="submit" class="btn">Получить КП</button>
+      </form>
+      <div class="hero-note">КП в течение рабочего дня. Без спама и звонков без согласования.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
+    <span>© 2025 Сладкий цех. Десерты оптом для бизнеса.</span>
+    <span>ИНН 0000000000 · ОГРН 0000000000000 · <a href="privacy.html">Политика конфиденциальности</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== КОНФИГ ===== */
+const CONFIG = {
+  TELEGRAM_BOT_TOKEN: '9210524395:AAHag5K7e7NRCGkyxliexGrLL-NT0in63gg',   // ВСТАВИТЕ ТОКЕН ОТ BOTFATHER
+  TELEGRAM_CHAT_ID: '856136183',     // ВСТАВИТЕ ВАШ ID (856136183)
+  FORMSPREE_ID: 'ВАШ_ID'
+};
+
+/* ===== ОТПРАВКА ===== */
+document.querySelectorAll('form[data-form]').forEach(form => {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const original = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Отправляем…';
+
+    const data = Object.fromEntries(new FormData(form));
+    delete data.consent;
+
+    try {
+      const sent = await sendLead(data);
+      if (!sent) throw new Error('Не удалось отправить');
+
+      form.reset();
+      showToast('Заявка отправлена. Свяжемся в течение рабочего дня.', false);
+    } catch (err) {
+      console.error(err);
+      showToast('Не удалось отправить. Попробуйте ещё раз или напишите нам.', true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = original;
+    }
+  });
+});
+
+async function sendLead(data){
+  if (CONFIG.TELEGRAM_BOT_TOKEN && CONFIG.TELEGRAM_CHAT_ID) {
+    try {
+      const ok = await sendToTelegram(data);
+      if (ok) return true;
+    } catch (e) {
+      console.warn('Telegram failed', e);
+    }
+  }
+  if (CONFIG.FORMSPREE_ID && CONFIG.FORMSPREE_ID !== 'ВАШ_ID') {
+    try {
+      return await sendToFormspree(data);
+    } catch (e) {
+      console.error('Formspree failed', e);
+    }
+  }
+  return false;
+}
+
+async function sendToTelegram(data){
+  const text = formatTelegramMessage(data);
+  const url = `https://api.telegram.org/bot${CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: CONFIG.TELEGRAM_CHAT_ID,
+      text,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true
+    })
+  });
+  if (!res.ok) throw new Error('Telegram HTTP ' + res.status);
+  const json = await res.json();
+  return json.ok === true;
+}
+
+async function sendToFormspree(data){
+  const res = await fetch(`https://formspree.io/f/${CONFIG.FORMSPREE_ID}`, {
+    method: 'POST',
+    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  return res.ok;
+}
+
+function formatTelegramMessage(data){
+  const lines = ['<b>Новая заявка с лендинга</b>', ''];
+  const labels = { name: 'Имя', company: 'Компания', phone: 'Телефон', email: 'Email', role: 'Роль' };
+  for (const [key, label] of Object.entries(labels)) {
+    if (data[key]) lines.push(`<b>${label}:</b> ${escapeHtml(data[key])}`);
+  }
+  lines.push('', `<i>${new Date().toLocaleString('ru-RU')}</i>`);
+  return lines.join('\n');
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function showToast(msg, isError){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.toggle('error', isError);
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+</script>
+
+</body>
+</html>
